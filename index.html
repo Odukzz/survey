@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABUAD YouTube Evangelism Survey — 233 Simulated Responses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --cream: #ede7d5;
+    --rust: #c0392b;
+    --gold: #b5891a;
+    --sage: #4a6741;
+    --slate: #3a4a5c;
+    --muted: #7a7060;
+    --border: #ccc4b0;
+    --white: #ffffff;
+    --card: #faf7f2;
+  }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'Lora', Georgia, serif;
+background: var(--paper);
+color: var(--ink);
+min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+background: var(--ink);
+color: var(--paper);
+padding: 48px 48px 36px;
+position: relative;
+overflow: hidden;
+}
+header::before {
+content: '';
+position: absolute;
+top: -60px; right: -60px;
+width: 320px; height: 320px;
+border-radius: 50%;
+background: var(--rust);
+opacity: 0.12;
+}
+header::after {
+content: '';
+position: absolute;
+bottom: -80px; left: 30%;
+width: 200px; height: 200px;
+border-radius: 50%;
+background: var(--gold);
+opacity: 0.10;
+}
+.header-tag {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 12px;
+}
+header h1 {
+font-family: 'Syne', sans-serif;
+font-weight: 800;
+font-size: clamp(22px, 4vw, 38px);
+line-height: 1.15;
+margin-bottom: 10px;
+}
+header p {
+font-size: 14px;
+color: rgba(245,240,232,0.65);
+font-style: italic;
+}
+.header-meta {
+display: flex;
+gap: 32px;
+margin-top: 28px;
+flex-wrap: wrap;
+}
+.meta-stat {
+display: flex;
+flex-direction: column;
+}
+.meta-stat .num {
+font-family: 'Syne', sans-serif;
+font-size: 28px;
+font-weight: 700;
+color: var(--gold);
+line-height: 1;
+}
+.meta-stat .lbl {
+font-family: 'DM Mono', monospace;
+font-size: 10px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: rgba(245,240,232,0.55);
+margin-top: 4px;
+}
+
+/* ── NAV TABS ── */
+.tab-bar {
+background: var(--ink);
+border-top: 1px solid rgba(245,240,232,0.1);
+display: flex;
+gap: 0;
+overflow-x: auto;
+scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: rgba(245,240,232,0.45);
+background: transparent;
+border: none;
+border-bottom: 3px solid transparent;
+padding: 14px 22px;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--paper); }
+.tab-btn.active {
+color: var(--gold);
+border-bottom-color: var(--gold);
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+max-width: 1200px;
+margin: 0 auto;
+padding: 40px 32px 80px;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── DASHBOARD GRID ── */
+.section-title {
+font-family: 'Syne', sans-serif;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(--muted);
+margin-bottom: 24px;
+padding-bottom: 10px;
+border-bottom: 1px solid var(--border);
+}
+
+.charts-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+gap: 24px;
+margin-bottom: 40px;
+}
+.chart-card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 4px;
+padding: 24px;
+}
+.chart-card.wide {
+grid-column: 1 / -1;
+}
+.chart-label {
+font-family: 'DM Mono', monospace;
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(--muted);
+margin-bottom: 6px;
+}
+.chart-title {
+font-family: 'Syne', sans-serif;
+font-size: 15px;
+font-weight: 700;
+color: var(--ink);
+margin-bottom: 20px;
+line-height: 1.3;
+}
+
+/* Bar chart */
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-item { display: flex; flex-direction: column; gap: 4px; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.bar-track {
+flex: 1;
+height: 10px;
+background: var(--cream);
+border-radius: 2px;
+overflow: hidden;
+}
+.bar-fill {
+height: 100%;
+border-radius: 2px;
+transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.bar-key {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+color: var(--ink);
+flex: 0 0 140px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.bar-val {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+color: var(--muted);
+flex: 0 0 50px;
+text-align: right;
+}
+
+/* Donut */
+.donut-wrap {
+display: flex;
+align-items: center;
+gap: 24px;
+flex-wrap: wrap;
+}
+.donut-svg { flex-shrink: 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; }
+.legend-item {
+display: flex;
+align-items: center;
+gap: 8px;
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+color: var(--ink);
+}
+.legend-dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+
+/* Likert stacked */
+.likert-stack { display: flex; flex-direction: column; gap: 14px; }
+.likert-row { display: flex; flex-direction: column; gap: 4px; }
+.likert-label {
+font-family: 'DM Mono', monospace;
+font-size: 10px;
+color: var(--muted);
+letter-spacing: 0.5px;
+}
+.likert-bar {
+display: flex;
+height: 22px;
+border-radius: 2px;
+overflow: hidden;
+}
+.likert-seg { transition: width 0.8s cubic-bezier(0.16,1,0.3,1); }
+.likert-counts {
+display: flex;
+gap: 6px;
+margin-top: 3px;
+font-family: 'DM Mono', monospace;
+font-size: 9px;
+color: var(--muted);
+}
+
+/* Colors */
+.c-rust   { background: #c0392b; }
+.c-orange { background: #e07b39; }
+.c-gold   { background: #b5891a; }
+.c-sage   { background: #4a6741; }
+.c-slate  { background: #3a4a5c; }
+.c-blue   { background: #2980b9; }
+.c-teal   { background: #16a085; }
+.c-purple { background: #6c3483; }
+.c-grey   { background: #7f8c8d; }
+
+.likert-sa  { background: #2e7d32; }
+.likert-a   { background: #66bb6a; }
+.likert-n   { background: #bdbdbd; }
+.likert-d   { background: #ef9a9a; }
+.likert-sd  { background: #c62828; }
+
+/* ── SUMMARY CARDS ── */
+.kpi-row {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+gap: 16px;
+margin-bottom: 32px;
+}
+.kpi-card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 4px;
+padding: 20px;
+}
+.kpi-num {
+font-family: 'Syne', sans-serif;
+font-size: 32px;
+font-weight: 800;
+line-height: 1;
+color: var(--rust);
+}
+.kpi-pct {
+font-family: 'DM Mono', monospace;
+font-size: 12px;
+color: var(--muted);
+margin-top: 4px;
+}
+.kpi-lbl {
+font-size: 13px;
+color: var(--ink);
+margin-top: 8px;
+font-style: italic;
+}
+
+/* ── RESPONSES TABLE ── */
+.table-controls {
+display: flex;
+gap: 12px;
+margin-bottom: 20px;
+flex-wrap: wrap;
+align-items: center;
+}
+.search-box {
+font-family: 'DM Mono', monospace;
+font-size: 12px;
+padding: 8px 14px;
+border: 1px solid var(--border);
+border-radius: 2px;
+background: var(--card);
+color: var(--ink);
+flex: 1;
+min-width: 200px;
+outline: none;
+}
+.search-box:focus { border-color: var(--slate); }
+.filter-sel {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+padding: 8px 12px;
+border: 1px solid var(--border);
+border-radius: 2px;
+background: var(--card);
+color: var(--ink);
+outline: none;
+cursor: pointer;
+}
+.count-badge {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+color: var(--muted);
+margin-left: auto;
+}
+
+.table-wrap {
+overflow-x: auto;
+border: 1px solid var(--border);
+border-radius: 4px;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 12px;
+font-family: 'DM Mono', monospace;
+}
+thead th {
+background: var(--ink);
+color: var(--paper);
+padding: 10px 14px;
+text-align: left;
+font-size: 10px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+white-space: nowrap;
+font-weight: 500;
+cursor: pointer;
+user-select: none;
+position: sticky;
+top: 0;
+}
+thead th:hover { background: #2a2926; }
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--cream); }
+tbody tr:hover { background: #e8e0cc; }
+tbody td {
+padding: 9px 14px;
+white-space: nowrap;
+color: var(--ink);
+}
+td.id-col { color: var(--muted); font-size: 10px; }
+
+.badge {
+display: inline-block;
+padding: 2px 8px;
+border-radius: 20px;
+font-size: 10px;
+letter-spacing: 0.5px;
+font-family: 'DM Mono', monospace;
+}
+.badge-yes { background: #d4edda; color: #155724; }
+.badge-no  { background: #f8d7da; color: #721c24; }
+.badge-m   { background: #d1ecf1; color: #0c5460; }
+.badge-f   { background: #fce4ec; color: #880e4f; }
+.badge-sa  { background: #c8e6c9; color: #1b5e20; font-size: 9px; }
+.badge-a   { background: #e8f5e9; color: #2e7d32; font-size: 9px; }
+.badge-n   { background: #f5f5f5; color: #616161; font-size: 9px; }
+.badge-d   { background: #ffebee; color: #c62828; font-size: 9px; }
+.badge-sd  { background: #f8d7da; color: #721c24; font-size: 9px; }
+
+/* pagination */
+.pagination {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-top: 20px;
+flex-wrap: wrap;
+}
+.page-btn {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+padding: 6px 12px;
+border: 1px solid var(--border);
+background: var(--card);
+color: var(--ink);
+border-radius: 2px;
+cursor: pointer;
+}
+.page-btn:hover { background: var(--cream); }
+.page-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.page-info { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+header { padding: 28px 20px 24px; }
+main { padding: 24px 16px 60px; }
+.charts-grid { grid-template-columns: 1fr; }
+.kpi-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Research Data · ABUAD · 2025</div>
+  <h1>YouTube as a Tool for<br>Christian Evangelism</h1>
+  <p>Afe Babalola University, Ado-Ekiti — Simulated Survey Responses</p>
+  <div class="header-meta">
+    <div class="meta-stat"><span class="num">233</span><span class="lbl">Total Responses</span></div>
+    <div class="meta-stat"><span class="num">18</span><span class="lbl">Variables</span></div>
+    <div class="meta-stat"><span class="num">6</span><span class="lbl">Colleges</span></div>
+    <div class="meta-stat"><span class="num">81%</span><span class="lbl">Awareness Rate</span></div>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+  <button class="tab-btn" onclick="showTab('demographics')">Demographics</button>
+  <button class="tab-btn" onclick="showTab('engagement')">Engagement</button>
+  <button class="tab-btn" onclick="showTab('likert')">Likert Analysis</button>
+  <button class="tab-btn" onclick="showTab('rawdata')">Raw Data</button>
+</div>
+
+<main>
+
+<!-- ════ DASHBOARD ════ -->
+
+<div id="tab-dashboard" class="section active">
+  <p class="section-title">Overview</p>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-num">189</div>
+      <div class="kpi-pct">81.1% of respondents</div>
+      <div class="kpi-lbl">Aware of YouTube evangelism</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">213</div>
+      <div class="kpi-pct">91.4% of respondents</div>
+      <div class="kpi-lbl">Are students</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">145</div>
+      <div class="kpi-pct">62.2% of respondents</div>
+      <div class="kpi-lbl">Watch several times a week or more</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">167</div>
+      <div class="kpi-pct">71.7% of respondents</div>
+      <div class="kpi-lbl">Use smartphones to access content</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">144</div>
+      <div class="kpi-pct">61.8% of respondents</div>
+      <div class="kpi-lbl">Satisfied or very satisfied</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">140</div>
+      <div class="kpi-pct">60.1% of respondents</div>
+      <div class="kpi-lbl">Likely or very likely to recommend</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Part A</div>
+      <div class="chart-title">Awareness of YouTube Evangelism</div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#ede7d5" stroke-width="18"/>
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#c0392b" stroke-width="18"
+            stroke-dasharray="282.7" stroke-dashoffset="53.6" stroke-linecap="butt"
+            transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#4a6741" stroke-width="18"
+            stroke-dasharray="53.6 282.7" stroke-dashoffset="0" stroke-linecap="butt"
+            transform="rotate(-90 60 60)" opacity="0"/>
+          <text x="60" y="55" text-anchor="middle" font-family="Syne,sans-serif" font-size="18" font-weight="800" fill="#0f0e0c">81%</text>
+          <text x="60" y="71" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#7a7060">YES</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div>Yes — 189 (81.1%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#4a6741"></div>No — 44 (18.9%)</div>
+        </div>
+      </div>
+    </div>
+
+```
+<div class="chart-card">
+  <div class="chart-label">Part A</div>
+  <div class="chart-title">Primary Device for Access</div>
+  <div class="bar-list">
+    <div class="bar-item">
+      <div class="bar-row">
+        <span class="bar-key">Smartphone</span>
+        <div class="bar-track"><div class="bar-fill c-rust" style="width:71.7%"></div></div>
+        <span class="bar-val">167 · 71.7%</span>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-row">
+        <span class="bar-key">Laptop/Desktop</span>
+        <div class="bar-track"><div class="bar-fill c-slate" style="width:22.7%"></div></div>
+        <span class="bar-val">53 · 22.7%</span>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-row">
+        <span class="bar-key">Tablet</span>
+        <div class="bar-track"><div class="bar-fill c-gold" style="width:4.3%"></div></div>
+        <span class="bar-val">10 · 4.3%</span>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-row">
+        <span class="bar-key">Other</span>
+        <div class="bar-track"><div class="bar-fill c-grey" style="width:1.3%"></div></div>
+        <span class="bar-val">3 · 1.3%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <div class="chart-label">Part A</div>
+  <div class="chart-title">Viewing Frequency</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Several times/week</span><div class="bar-track"><div class="bar-fill c-rust" style="width:27.5%"></div></div><span class="bar-val">64 · 27.5%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Occasionally</span><div class="bar-track"><div class="bar-fill c-orange" style="width:22.7%"></div></div><span class="bar-val">53 · 22.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Daily</span><div class="bar-track"><div class="bar-fill c-gold" style="width:18.9%"></div></div><span class="bar-val">44 · 18.9%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Once a week</span><div class="bar-track"><div class="bar-fill c-sage" style="width:17.2%"></div></div><span class="bar-val">40 · 17.2%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Rarely/Never</span><div class="bar-track"><div class="bar-fill c-grey" style="width:13.7%"></div></div><span class="bar-val">32 · 13.7%</span></div></div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <div class="chart-label">Part A</div>
+  <div class="chart-title">Key Engagement Factor</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Content relevance</span><div class="bar-track"><div class="bar-fill c-rust" style="width:100%"></div></div><span class="bar-val">77 · 33.0%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Visual/audio quality</span><div class="bar-track"><div class="bar-fill c-slate" style="width:59.7%"></div></div><span class="bar-val">46 · 19.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Peer recommendations</span><div class="bar-track"><div class="bar-fill c-sage" style="width:55.8%"></div></div><span class="bar-val">43 · 18.5%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Frequency of uploads</span><div class="bar-track"><div class="bar-fill c-gold" style="width:48.1%"></div></div><span class="bar-val">37 · 15.9%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Social media promo</span><div class="bar-track"><div class="bar-fill c-orange" style="width:26%"></div></div><span class="bar-val">20 · 8.6%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Other</span><div class="bar-track"><div class="bar-fill c-grey" style="width:13%"></div></div><span class="bar-val">10 · 4.3%</span></div></div>
+  </div>
+</div>
+
+<div class="chart-card wide">
+  <div class="chart-label">Part B — Likert Summary</div>
+  <div class="chart-title">Agreement Across All Likert Items</div>
+  <div class="likert-stack">
+    <div class="likert-row">
+      <div class="likert-label">Content is relevant to spiritual needs</div>
+      <div class="likert-bar">
+        <div class="likert-seg likert-sa" style="width:24.0%"></div>
+        <div class="likert-seg likert-a"  style="width:37.8%"></div>
+        <div class="likert-seg likert-n"  style="width:20.6%"></div>
+        <div class="likert-seg likert-d"  style="width:12.4%"></div>
+        <div class="likert-seg likert-sd" style="width:5.2%"></div>
+      </div>
+      <div class="likert-counts"><span>SA:56</span><span>A:88</span><span>N:48</span><span>D:29</span><span>SD:12</span></div>
+    </div>
+    <div class="likert-row">
+      <div class="likert-label">Variety meets expectations</div>
+      <div class="likert-bar">
+        <div class="likert-seg likert-sa" style="width:16.3%"></div>
+        <div class="likert-seg likert-a"  style="width:28.8%"></div>
+        <div class="likert-seg likert-n"  style="width:31.3%"></div>
+        <div class="likert-seg likert-d"  style="width:13.3%"></div>
+        <div class="likert-seg likert-sd" style="width:10.3%"></div>
+      </div>
+      <div class="likert-counts"><span>SA:38</span><span>A:67</span><span>N:73</span><span>D:31</span><span>SD:24</span></div>
+    </div>
+    <div class="likert-row">
+      <div class="likert-label">YouTube effectively delivers Christian messages</div>
+      <div class="likert-bar">
+        <div class="likert-seg likert-sa" style="width:22.3%"></div>
+        <div class="likert-seg likert-a"  style="width:43.4%"></div>
+        <div class="likert-seg likert-n"  style="width:17.2%"></div>
+        <div class="likert-seg likert-d"  style="width:9.9%"></div>
+        <div class="likert-seg likert-sd" style="width:7.3%"></div>
+      </div>
+      <div class="likert-counts"><span>SA:52</span><span>A:101</span><span>N:40</span><span>D:23</span><span>SD:17</span></div>
+    </div>
+    <div class="likert-row">
+      <div class="likert-label">ABUAD creators engage via comments/live sessions</div>
+      <div class="likert-bar">
+        <div class="likert-seg likert-sa" style="width:18.0%"></div>
+        <div class="likert-seg likert-a"  style="width:28.3%"></div>
+        <div class="likert-seg likert-n"  style="width:31.8%"></div>
+        <div class="likert-seg likert-d"  style="width:15.5%"></div>
+        <div class="likert-seg likert-sd" style="width:6.4%"></div>
+      </div>
+      <div class="likert-counts"><span>SA:42</span><span>A:66</span><span>N:74</span><span>D:36</span><span>SD:15</span></div>
+    </div>
+    <div class="likert-row">
+      <div class="likert-label">Easy to access Christian programs on YouTube</div>
+      <div class="likert-bar">
+        <div class="likert-seg likert-sa" style="width:25.3%"></div>
+        <div class="likert-seg likert-a"  style="width:37.8%"></div>
+        <div class="likert-seg likert-n"  style="width:19.3%"></div>
+        <div class="likert-seg likert-d"  style="width:12.0%"></div>
+        <div class="likert-seg likert-sd" style="width:5.6%"></div>
+      </div>
+      <div class="likert-counts"><span>SA:59</span><span>A:88</span><span>N:45</span><span>D:28</span><span>SD:13</span></div>
+    </div>
+    <div class="likert-row">
+      <div class="likert-label">YouTube allows participation in spiritual discussions</div>
+      <div class="likert-bar">
+        <div class="likert-seg likert-sa" style="width:25.8%"></div>
+        <div class="likert-seg likert-a"  style="width:35.6%"></div>
+        <div class="likert-seg likert-n"  style="width:19.7%"></div>
+        <div class="likert-seg likert-d"  style="width:12.0%"></div>
+        <div class="likert-seg likert-sd" style="width:6.9%"></div>
+      </div>
+      <div class="likert-counts"><span>SA:60</span><span>A:83</span><span>N:46</span><span>D:28</span><span>SD:16</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; display:flex; gap:16px; flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">
+      <div style="width:12px;height:12px;background:#2e7d32;border-radius:2px"></div>Strongly Agree
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">
+      <div style="width:12px;height:12px;background:#66bb6a;border-radius:2px"></div>Agree
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">
+      <div style="width:12px;height:12px;background:#bdbdbd;border-radius:2px"></div>Neutral
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">
+      <div style="width:12px;height:12px;background:#ef9a9a;border-radius:2px"></div>Disagree
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">
+      <div style="width:12px;height:12px;background:#c62828;border-radius:2px"></div>Strongly Disagree
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ════ DEMOGRAPHICS ════ -->
+
+<div id="tab-demographics" class="section">
+  <p class="section-title">Demographic Breakdown</p>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Q2</div>
+      <div class="chart-title">Sex Distribution</div>
+      <div class="donut-wrap">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#ede7d5" stroke-width="18"/>
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#3a4a5c" stroke-width="18"
+            stroke-dasharray="166.6 282.7" stroke-dashoffset="0"
+            transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#c0392b" stroke-width="18"
+            stroke-dasharray="116.1 282.7" stroke-dashoffset="-166.6"
+            transform="rotate(-90 60 60)"/>
+          <text x="60" y="57" text-anchor="middle" font-family="Syne,sans-serif" font-size="14" font-weight="800" fill="#0f0e0c">124M</text>
+          <text x="60" y="71" text-anchor="middle" font-family="Syne,sans-serif" font-size="11" fill="#0f0e0c">109F</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#3a4a5c"></div>Male — 124 (53.2%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div>Female — 109 (46.8%)</div>
+        </div>
+      </div>
+    </div>
+
+<div class="chart-card">
+  <div class="chart-label">Q3</div>
+  <div class="chart-title">Age Distribution</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">16–18</span><div class="bar-track"><div class="bar-fill c-grey" style="width:61.1%"></div></div><span class="bar-val">58 · 24.9%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">19–21</span><div class="bar-track"><div class="bar-fill c-rust" style="width:100%"></div></div><span class="bar-val">95 · 40.8%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">22–25</span><div class="bar-track"><div class="bar-fill c-orange" style="width:57.9%"></div></div><span class="bar-val">55 · 23.6%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">26–30</span><div class="bar-track"><div class="bar-fill c-gold" style="width:18.9%"></div></div><span class="bar-val">18 · 7.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">31 and above</span><div class="bar-track"><div class="bar-fill c-sage" style="width:7.4%"></div></div><span class="bar-val">7 · 3.0%</span></div></div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <div class="chart-label">Q4</div>
+  <div class="chart-title">Relationship with ABUAD</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Student</span><div class="bar-track"><div class="bar-fill c-rust" style="width:100%"></div></div><span class="bar-val">213 · 91.4%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Faculty/Staff</span><div class="bar-track"><div class="bar-fill c-slate" style="width:7.0%"></div></div><span class="bar-val">15 · 6.4%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Parent/Guardian</span><div class="bar-track"><div class="bar-fill c-gold" style="width:2.3%"></div></div><span class="bar-val">5 · 2.1%</span></div></div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <div class="chart-label">Q5</div>
+  <div class="chart-title">College Affiliation</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">MHS</span><div class="bar-track"><div class="bar-fill c-rust" style="width:100%"></div></div><span class="bar-val">46 · 19.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Pharmacy</span><div class="bar-track"><div class="bar-fill c-orange" style="width:100%"></div></div><span class="bar-val">46 · 19.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">SMS</span><div class="bar-track"><div class="bar-fill c-gold" style="width:89.1%"></div></div><span class="bar-val">41 · 17.6%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Sciences</span><div class="bar-track"><div class="bar-fill c-sage" style="width:84.8%"></div></div><span class="bar-val">39 · 16.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Engineering</span><div class="bar-track"><div class="bar-fill c-slate" style="width:71.7%"></div></div><span class="bar-val">33 · 14.2%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Law</span><div class="bar-track"><div class="bar-fill c-grey" style="width:60.9%"></div></div><span class="bar-val">28 · 12.0%</span></div></div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ════ ENGAGEMENT ════ -->
+
+<div id="tab-engagement" class="section">
+  <p class="section-title">Content Engagement & Satisfaction</p>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Q10</div>
+      <div class="chart-title">Content Quality Rating</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-row"><span class="bar-key">Good</span><div class="bar-track"><div class="bar-fill c-sage" style="width:100%"></div></div><span class="bar-val">102 · 43.8%</span></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-key">Average</span><div class="bar-track"><div class="bar-fill c-gold" style="width:61.8%"></div></div><span class="bar-val">63 · 27.0%</span></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-key">Excellent</span><div class="bar-track"><div class="bar-fill c-rust" style="width:41.2%"></div></div><span class="bar-val">42 · 18.0%</span></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-key">Below Average</span><div class="bar-track"><div class="bar-fill c-orange" style="width:19.6%"></div></div><span class="bar-val">20 · 8.6%</span></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-key">Poor</span><div class="bar-track"><div class="bar-fill c-grey" style="width:5.9%"></div></div><span class="bar-val">6 · 2.6%</span></div></div>
+      </div>
+    </div>
+
+```
+<div class="chart-card">
+  <div class="chart-label">Q15</div>
+  <div class="chart-title">Satisfaction with Evangelism Content</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Satisfied</span><div class="bar-track"><div class="bar-fill c-sage" style="width:100%"></div></div><span class="bar-val">94 · 40.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill c-gold" style="width:56.4%"></div></div><span class="bar-val">53 · 22.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Very Satisfied</span><div class="bar-track"><div class="bar-fill c-rust" style="width:54.3%"></div></div><span class="bar-val">51 · 21.9%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Dissatisfied</span><div class="bar-track"><div class="bar-fill c-orange" style="width:23.4%"></div></div><span class="bar-val">22 · 9.4%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Very Dissatisfied</span><div class="bar-track"><div class="bar-fill c-grey" style="width:13.8%"></div></div><span class="bar-val">13 · 5.6%</span></div></div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <div class="chart-label">Q16</div>
+  <div class="chart-title">Likelihood to Recommend</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Likely</span><div class="bar-track"><div class="bar-fill c-sage" style="width:100%"></div></div><span class="bar-val">83 · 35.6%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Very Likely</span><div class="bar-track"><div class="bar-fill c-rust" style="width:68.7%"></div></div><span class="bar-val">57 · 24.5%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill c-gold" style="width:61.4%"></div></div><span class="bar-val">51 · 21.9%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Unlikely</span><div class="bar-track"><div class="bar-fill c-orange" style="width:30.1%"></div></div><span class="bar-val">25 · 10.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Very Unlikely</span><div class="bar-track"><div class="bar-fill c-grey" style="width:20.5%"></div></div><span class="bar-val">17 · 7.3%</span></div></div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ════ LIKERT ════ -->
+
+<div id="tab-likert" class="section">
+  <p class="section-title">Likert Scale Items — Detailed View</p>
+  <div class="charts-grid">
+
+```
+<div class="chart-card">
+  <div class="chart-label">Q9 — Part A</div>
+  <div class="chart-title">Content on YouTube is relevant to my spiritual needs</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Agree</span><div class="bar-track"><div class="bar-fill likert-sa" style="width:24.0%"></div></div><span class="bar-val">56 · 24.0%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Agree</span><div class="bar-track"><div class="bar-fill likert-a" style="width:37.8%"></div></div><span class="bar-val">88 · 37.8%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill likert-n" style="width:20.6%"></div></div><span class="bar-val">48 · 20.6%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Disagree</span><div class="bar-track"><div class="bar-fill likert-d" style="width:12.4%"></div></div><span class="bar-val">29 · 12.4%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Disagree</span><div class="bar-track"><div class="bar-fill likert-sd" style="width:5.2%"></div></div><span class="bar-val">12 · 5.2%</span></div></div>
+  </div>
+</div>
+<div class="chart-card">
+  <div class="chart-label">Q10 — Part A</div>
+  <div class="chart-title">Variety of Christian content meets my expectations</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Agree</span><div class="bar-track"><div class="bar-fill likert-sa" style="width:16.3%"></div></div><span class="bar-val">38 · 16.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Agree</span><div class="bar-track"><div class="bar-fill likert-a" style="width:28.8%"></div></div><span class="bar-val">67 · 28.8%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill likert-n" style="width:31.3%"></div></div><span class="bar-val">73 · 31.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Disagree</span><div class="bar-track"><div class="bar-fill likert-d" style="width:13.3%"></div></div><span class="bar-val">31 · 13.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Disagree</span><div class="bar-track"><div class="bar-fill likert-sd" style="width:10.3%"></div></div><span class="bar-val">24 · 10.3%</span></div></div>
+  </div>
+</div>
+<div class="chart-card">
+  <div class="chart-label">Q11 — Part B</div>
+  <div class="chart-title">YouTube effectively delivers Christian messages to students</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Agree</span><div class="bar-track"><div class="bar-fill likert-sa" style="width:22.3%"></div></div><span class="bar-val">52 · 22.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Agree</span><div class="bar-track"><div class="bar-fill likert-a" style="width:43.3%"></div></div><span class="bar-val">101 · 43.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill likert-n" style="width:17.2%"></div></div><span class="bar-val">40 · 17.2%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Disagree</span><div class="bar-track"><div class="bar-fill likert-d" style="width:9.9%"></div></div><span class="bar-val">23 · 9.9%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Disagree</span><div class="bar-track"><div class="bar-fill likert-sd" style="width:7.3%"></div></div><span class="bar-val">17 · 7.3%</span></div></div>
+  </div>
+</div>
+<div class="chart-card">
+  <div class="chart-label">Q12 — Part B</div>
+  <div class="chart-title">ABUAD YouTube creators actively engage via comments/live</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Agree</span><div class="bar-track"><div class="bar-fill likert-sa" style="width:18.0%"></div></div><span class="bar-val">42 · 18.0%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Agree</span><div class="bar-track"><div class="bar-fill likert-a" style="width:28.3%"></div></div><span class="bar-val">66 · 28.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill likert-n" style="width:31.8%"></div></div><span class="bar-val">74 · 31.8%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Disagree</span><div class="bar-track"><div class="bar-fill likert-d" style="width:15.5%"></div></div><span class="bar-val">36 · 15.5%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Disagree</span><div class="bar-track"><div class="bar-fill likert-sd" style="width:6.4%"></div></div><span class="bar-val">15 · 6.4%</span></div></div>
+  </div>
+</div>
+<div class="chart-card">
+  <div class="chart-label">Q13 — Part B</div>
+  <div class="chart-title">Easy to access Christian programs, sermons, teachings</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Agree</span><div class="bar-track"><div class="bar-fill likert-sa" style="width:25.3%"></div></div><span class="bar-val">59 · 25.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Agree</span><div class="bar-track"><div class="bar-fill likert-a" style="width:37.8%"></div></div><span class="bar-val">88 · 37.8%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill likert-n" style="width:19.3%"></div></div><span class="bar-val">45 · 19.3%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Disagree</span><div class="bar-track"><div class="bar-fill likert-d" style="width:12.0%"></div></div><span class="bar-val">28 · 12.0%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Disagree</span><div class="bar-track"><div class="bar-fill likert-sd" style="width:5.6%"></div></div><span class="bar-val">13 · 5.6%</span></div></div>
+  </div>
+</div>
+<div class="chart-card">
+  <div class="chart-label">Q14 — Part B</div>
+  <div class="chart-title">YouTube allows participation in spiritual discussions</div>
+  <div class="bar-list">
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Agree</span><div class="bar-track"><div class="bar-fill likert-sa" style="width:25.8%"></div></div><span class="bar-val">60 · 25.8%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Agree</span><div class="bar-track"><div class="bar-fill likert-a" style="width:35.6%"></div></div><span class="bar-val">83 · 35.6%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Neutral</span><div class="bar-track"><div class="bar-fill likert-n" style="width:19.7%"></div></div><span class="bar-val">46 · 19.7%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Disagree</span><div class="bar-track"><div class="bar-fill likert-d" style="width:12.0%"></div></div><span class="bar-val">28 · 12.0%</span></div></div>
+    <div class="bar-item"><div class="bar-row"><span class="bar-key">Strongly Disagree</span><div class="bar-track"><div class="bar-fill likert-sd" style="width:6.9%"></div></div><span class="bar-val">16 · 6.9%</span></div></div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ════ RAW DATA ════ -->
+
+<div id="tab-rawdata" class="section">
+  <p class="section-title">All 233 Responses</p>
+  <div class="table-controls">
+    <input class="search-box" type="text" id="searchInput" placeholder="Search by name, college, sex…" oninput="filterTable()">
+    <select class="filter-sel" id="filterSex" onchange="filterTable()">
+      <option value="">All Sexes</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+    <select class="filter-sel" id="filterCollege" onchange="filterTable()">
+      <option value="">All Colleges</option>
+      <option>MHS</option><option>SMS</option><option>Engineering</option>
+      <option>Pharmacy</option><option>Sciences</option><option>Law</option>
+    </select>
+    <select class="filter-sel" id="filterAware" onchange="filterTable()">
+      <option value="">All Awareness</option>
+      <option>Yes</option><option>No</option>
+    </select>
+    <span class="count-badge" id="countBadge">233 of 233</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Sex</th>
+          <th>Age</th>
+          <th>College</th>
+          <th>Aware?</th>
+          <th>Frequency</th>
+          <th>Device</th>
+          <th>Content Relevant</th>
+          <th>Variety OK</th>
+          <th>Quality</th>
+          <th>Engagement Factor</th>
+          <th>YT Delivers</th>
+          <th>Creators Engage</th>
+          <th>Easy Access</th>
+          <th>Participation</th>
+          <th>Satisfaction</th>
+          <th>Recommend?</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+</main>
+
+<script>
+const DATA = [{"id":1,"name":"Adewale Okonkwo","sex":"Male","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":2,"name":"Angela Eze","sex":"Female","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Unlikely"},{"id":3,"name":"Sola Adeyinka","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Poor","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":4,"name":"Oge Amadi","sex":"Female","age":"26-30","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":5,"name":"Amaka Okeke","sex":"Female","age":"16-18","relationship":"Faculty/Staff","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":6,"name":"Wole Adeniyi","sex":"Male","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Unlikely"},{"id":7,"name":"Cynthia Bello","sex":"Female","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":8,"name":"Fola Akintunde","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Below Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":9,"name":"Dele Ogunleye","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":10,"name":"Chukwuemeka Eze","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":11,"name":"Olumide Bankole","sex":"Male","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Other","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":12,"name":"Stephen Obi","sex":"Male","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":13,"name":"Abigail Afolabi","sex":"Female","age":"16-18","relationship":"Parent/Guardian","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Likely"},{"id":14,"name":"Ike Amadi","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":15,"name":"Blessing Eze","sex":"Female","age":"16-18","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Strongly Disagree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Disagree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":16,"name":"Tola Adewumi","sex":"Female","age":"31 and above","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":17,"name":"Titi Adesina","sex":"Female","age":"16-18","relationship":"Faculty/Staff","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Unlikely"},{"id":18,"name":"Remi Oladele","sex":"Male","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Strongly Disagree","content_quality":"Excellent","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Unlikely"},{"id":19,"name":"Henry Bello","sex":"Male","age":"26-30","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Below Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Unlikely"},{"id":20,"name":"Faith Oluwole","sex":"Female","age":"19-21","relationship":"Faculty/Staff","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":21,"name":"Gbenga Fashola","sex":"Male","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Other","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":22,"name":"Joshua Bello","sex":"Male","age":"19-21","relationship":"Faculty/Staff","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":23,"name":"Gbemi Adeyemo","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Disagree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":24,"name":"Nneka Okafor","sex":"Female","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":25,"name":"Frank Osei","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Tablet","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Neutral","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":26,"name":"Tola Adewumi 8","sex":"Female","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":27,"name":"Kelechi Obasi","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":28,"name":"Rebecca Bello","sex":"Female","age":"22-25","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":29,"name":"Gbemi Adeyemo 2","sex":"Male","age":"26-30","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":30,"name":"Ngozi Eze","sex":"Female","age":"22-25","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Tablet","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":31,"name":"Cynthia Bello 7","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Tablet","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":32,"name":"Tunji Adebayor","sex":"Male","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Neutral"},{"id":33,"name":"Stella Obiora","sex":"Female","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":34,"name":"Esther Adekunle","sex":"Female","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":35,"name":"Priscilla Oluwafemi","sex":"Female","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":36,"name":"Bayo Olatunji","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":37,"name":"Sola Adeyinka 6","sex":"Male","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":38,"name":"Ifeanyi Obi","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Disagree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":39,"name":"Victor Okonkwo","sex":"Male","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":40,"name":"Vivian Okonkwo","sex":"Female","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":41,"name":"Oge Amadi 8","sex":"Female","age":"26-30","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Strongly Disagree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":42,"name":"Gbenga Adeoye","sex":"Male","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":43,"name":"Beatrice Nnamdi","sex":"Female","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Disagree","variety_meets_expectations":"Disagree","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":44,"name":"Kehinde Adeleke","sex":"Male","age":"16-18","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Unlikely"},{"id":45,"name":"Kunle Adesola","sex":"Male","age":"26-30","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":46,"name":"Beatrice Nnamdi 2","sex":"Female","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":47,"name":"Chiamaka Obi","sex":"Female","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Poor","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Unlikely"},{"id":48,"name":"Dapo Okonkwo","sex":"Male","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":49,"name":"Gbemi Adeyemo 3","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Tablet","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":50,"name":"Niyi Adetokunbo","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":51,"name":"Chidi Okafor","sex":"Male","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":52,"name":"Patience Ogunleye","sex":"Female","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":53,"name":"Akintola Ojo","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":54,"name":"Dele Ogunleye 9","sex":"Male","age":"26-30","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":55,"name":"Andrew Nwosu","sex":"Male","age":"16-18","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":56,"name":"Adaora Obiora","sex":"Female","age":"19-21","relationship":"Faculty/Staff","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":57,"name":"Tola Adewumi 8","sex":"Female","age":"26-30","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Disagree","satisfaction":"Dissatisfied","likelihood_recommend":"Unlikely"},{"id":58,"name":"Olumide Bankole 5","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Likely"},{"id":59,"name":"Kelechi Obasi 6","sex":"Male","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":60,"name":"Titi Adesina 5","sex":"Female","age":"26-30","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":61,"name":"Kelechi Obasi 6","sex":"Male","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":62,"name":"Esther Adekunle 9","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Tablet","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Unlikely"},{"id":63,"name":"Uloma Obi","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Strongly Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":64,"name":"Sade Adeyemi","sex":"Female","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":65,"name":"Tunde Oluwole","sex":"Male","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":66,"name":"Kayode Afolabi","sex":"Male","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Very Likely"},{"id":67,"name":"Obinna Okeke","sex":"Male","age":"26-30","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":68,"name":"Veronica Akinola","sex":"Female","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":69,"name":"Bisi Bankole","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":70,"name":"Fola Akintunde 4","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Below Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":71,"name":"Ifeoma Onyekachi","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":72,"name":"Stephen Obi 5","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":73,"name":"Miriam Adeyinka","sex":"Female","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":74,"name":"Rebecca Bello 8","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Below Average","engagement_factor":"Other","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":75,"name":"Michael Adeleye","sex":"Male","age":"26-30","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":76,"name":"Dapo Okonkwo 9","sex":"Male","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":77,"name":"Cynthia Bello 8","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":78,"name":"Chucks Nwosu","sex":"Male","age":"16-18","relationship":"Faculty/Staff","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Other","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Disagree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":79,"name":"Babatunde Adesanya","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":80,"name":"Femi Akinola","sex":"Male","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":81,"name":"Amaka Okeke 2","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":82,"name":"Chucks Nwosu 9","sex":"Male","age":"31 and above","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Tablet","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":83,"name":"Chibuike Onyeka","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Below Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":84,"name":"Nneka Okafor 8","sex":"Female","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Likely"},{"id":85,"name":"Chidi Okafor 8","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Strongly Agree","content_quality":"Excellent","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Very Unlikely"},{"id":86,"name":"Priscilla Oluwafemi 3","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":87,"name":"Joy Balogun","sex":"Female","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Disagree","satisfaction":"Neutral","likelihood_recommend":"Unlikely"},{"id":88,"name":"Emeka Onyekachi","sex":"Male","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Other","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":89,"name":"Cynthia Bello 8","sex":"Female","age":"22-25","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":90,"name":"Obinna Okeke 4","sex":"Male","age":"19-21","relationship":"Faculty/Staff","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Poor","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":91,"name":"Olumide Bankole 7","sex":"Male","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Likely"},{"id":92,"name":"Rebecca Bello 9","sex":"Female","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":93,"name":"Priscilla Oluwafemi 5","sex":"Female","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Tablet","content_relevant":"Disagree","variety_meets_expectations":"Disagree","content_quality":"Below Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Disagree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":94,"name":"Victor Okonkwo 8","sex":"Male","age":"16-18","relationship":"Parent/Guardian","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Disagree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":95,"name":"Chidinma Nwosu","sex":"Female","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Neutral"},{"id":96,"name":"Fola Akintunde 8","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":97,"name":"Stella Obiora 6","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":98,"name":"Favour Osei","sex":"Female","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":99,"name":"Lanre Adeyemi","sex":"Male","age":"16-18","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":100,"name":"Uche Amadi","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":101,"name":"Cynthia Bello 4","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":102,"name":"Akintola Ojo 5","sex":"Male","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":103,"name":"Babajide Adesina","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Other","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Strongly Disagree","satisfaction":"Dissatisfied","likelihood_recommend":"Unlikely"},{"id":104,"name":"Obinna Okeke 3","sex":"Male","age":"26-30","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":105,"name":"Sade Adeyemi 5","sex":"Female","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Very Dissatisfied","likelihood_recommend":"Likely"},{"id":106,"name":"Dele Ogunleye 7","sex":"Male","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":107,"name":"Lydia Salami","sex":"Female","age":"22-25","relationship":"Faculty/Staff","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Unlikely"},{"id":108,"name":"Tunde Oluwole 4","sex":"Male","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":109,"name":"Beatrice Nnamdi 2","sex":"Female","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Other","content_relevant":"Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Neutral","allows_participation":"Strongly Disagree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":110,"name":"Priscilla Oluwafemi 8","sex":"Female","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":111,"name":"Beatrice Nnamdi 5","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":112,"name":"Femi Akinola 2","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":113,"name":"John Adewale","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Poor","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":114,"name":"Hope Akinola","sex":"Female","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":115,"name":"Oluwafemi Adeyemi","sex":"Male","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Very Likely"},{"id":116,"name":"Veronica Akinola 5","sex":"Female","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":117,"name":"Joshua Bello 7","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":118,"name":"Linda Okoye","sex":"Female","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Disagree","allows_participation":"Strongly Disagree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":119,"name":"Blessing Eze 5","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Strongly Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":120,"name":"Angela Eze 4","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":121,"name":"Emmanuel Nwosu","sex":"Male","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Other","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Disagree","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Neutral"},{"id":122,"name":"Patience Ogunleye 2","sex":"Female","age":"26-30","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":123,"name":"Ada Nwosu","sex":"Female","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Excellent","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":124,"name":"Akintola Ojo 6","sex":"Male","age":"16-18","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":125,"name":"Ruth Adewale","sex":"Female","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Unlikely"},{"id":126,"name":"Chibuike Onyeka 8","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":127,"name":"Hope Akinola 9","sex":"Female","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Disagree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":128,"name":"Abiodun Salami","sex":"Male","age":"19-21","relationship":"Parent/Guardian","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":129,"name":"Victor Okonkwo 9","sex":"Male","age":"26-30","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":130,"name":"Kemi Afolabi","sex":"Female","age":"19-21","relationship":"Faculty/Staff","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Unlikely"},{"id":131,"name":"Sandra Adeyemi","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Likely"},{"id":132,"name":"Lydia Salami 3","sex":"Female","age":"19-21","relationship":"Faculty/Staff","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":133,"name":"Henry Bello 5","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":134,"name":"Sandra Adeyemi 3","sex":"Female","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Poor","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":135,"name":"Veronica Akinola 3","sex":"Female","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":136,"name":"Blessing Eze 4","sex":"Female","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":137,"name":"Chibuike Onyeka 2","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Excellent","engagement_factor":"Social media promotion","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":138,"name":"Ifunanya Obasi","sex":"Female","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Dissatisfied","likelihood_recommend":"Neutral"},{"id":139,"name":"Favour Osei 4","sex":"Female","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":140,"name":"Veronica Akinola 2","sex":"Female","age":"31 and above","relationship":"Student","college":"MHS","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Unlikely"},{"id":141,"name":"Paul Nnamdi","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":142,"name":"Beatrice Nnamdi 5","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":143,"name":"Joy Balogun 4","sex":"Female","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":144,"name":"Abiodun Salami 3","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Strongly Disagree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Likely"},{"id":145,"name":"Babajide Adesina 4","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Strongly Disagree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":146,"name":"Ruth Adewale 4","sex":"Female","age":"16-18","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":147,"name":"Kunle Adesola 8","sex":"Male","age":"19-21","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Other","content_relevant":"Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Strongly Disagree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":148,"name":"Chukwuemeka Eze 6","sex":"Male","age":"19-21","relationship":"Faculty/Staff","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Unlikely"},{"id":149,"name":"Remi Oladele 7","sex":"Male","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":150,"name":"Chukwuemeka Eze 4","sex":"Male","age":"22-25","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":151,"name":"Kunle Adesola 9","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Social media promotion","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":152,"name":"Henry Bello 2","sex":"Male","age":"19-21","relationship":"Faculty/Staff","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Very Dissatisfied","likelihood_recommend":"Very Unlikely"},{"id":153,"name":"Chris Okoye","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Unlikely"},{"id":154,"name":"Ifeanyi Obi 2","sex":"Male","age":"26-30","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Disagree","allows_participation":"Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Very Unlikely"},{"id":155,"name":"Lanre Adeyemi 6","sex":"Male","age":"19-21","relationship":"Faculty/Staff","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Very Likely"},{"id":156,"name":"Cecilia Adeyemi","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":157,"name":"Stephen Obi 6","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Below Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":158,"name":"Adewale Okonkwo 8","sex":"Male","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Disagree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":159,"name":"Adewale Okonkwo 3","sex":"Male","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":160,"name":"Uche Amadi 6","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Likely"},{"id":161,"name":"Peter Okonkwo","sex":"Male","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":162,"name":"Rotimi Adekunle","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":163,"name":"Veronica Akinola 2","sex":"Female","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":164,"name":"Nkem Okafor","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":165,"name":"Ruth Adewale 4","sex":"Female","age":"31 and above","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Below Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":166,"name":"Dapo Okonkwo 2","sex":"Male","age":"16-18","relationship":"Faculty/Staff","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Poor","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":167,"name":"Akintola Ojo 3","sex":"Male","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":168,"name":"Kemi Afolabi 8","sex":"Female","age":"16-18","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":169,"name":"Michael Adeleye 9","sex":"Male","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":170,"name":"Grace Nnamdi","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Other","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":171,"name":"Mercy Adeyemi","sex":"Female","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":172,"name":"Chucks Nwosu 8","sex":"Male","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":173,"name":"Mercy Adeyemi 4","sex":"Female","age":"31 and above","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":174,"name":"Bisi Bankole 9","sex":"Female","age":"26-30","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Dissatisfied","likelihood_recommend":"Unlikely"},{"id":175,"name":"Charity Adeleye","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Neutral","allows_participation":"Disagree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Likely"},{"id":176,"name":"Rebecca Bello 6","sex":"Female","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":177,"name":"Beatrice Nnamdi 2","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Disagree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":178,"name":"Titi Adesina 8","sex":"Female","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":179,"name":"Ike Amadi 5","sex":"Male","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":180,"name":"Dorcas Adesola","sex":"Female","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Other","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":181,"name":"Amaka Okeke 7","sex":"Female","age":"31 and above","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":182,"name":"Abigail Afolabi 6","sex":"Female","age":"26-30","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":183,"name":"Chibuike Onyeka 3","sex":"Male","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Tablet","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":184,"name":"Abiodun Salami 2","sex":"Male","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":185,"name":"Grace Nnamdi 7","sex":"Female","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Social media promotion","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":186,"name":"Rachael Oladele","sex":"Female","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Tablet","content_relevant":"Disagree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":187,"name":"Favour Osei 3","sex":"Female","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Disagree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Disagree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":188,"name":"Kehinde Adeleke 2","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Other","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":189,"name":"Funmilayo Adeyemo","sex":"Female","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":190,"name":"Ola Adewumi","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Below Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Neutral","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":191,"name":"Ola Adewumi 3","sex":"Male","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":192,"name":"Chukwuemeka Eze 4","sex":"Male","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Strongly Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":193,"name":"Gbenga Fashola 4","sex":"Male","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Neutral","satisfaction":"Very Dissatisfied","likelihood_recommend":"Very Likely"},{"id":194,"name":"Adaora Obiora 8","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":195,"name":"Hannah Adeleke","sex":"Female","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"No","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":196,"name":"Sola Adeyinka 8","sex":"Male","age":"16-18","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Neutral"},{"id":197,"name":"Theresa Adesanya","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":198,"name":"Hannah Adeleke 6","sex":"Female","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":199,"name":"Chiamaka Obi 3","sex":"Female","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Below Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Disagree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":200,"name":"Segun Balogun","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Tablet","content_relevant":"Disagree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":201,"name":"Josephine Osei","sex":"Female","age":"22-25","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":202,"name":"Gbenga Adeoye 7","sex":"Male","age":"19-21","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":203,"name":"Ada Nwosu 6","sex":"Female","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":204,"name":"Henry Bello 8","sex":"Male","age":"19-21","relationship":"Parent/Guardian","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Neutral","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Likely"},{"id":205,"name":"Ola Adewumi 5","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":206,"name":"Yemi Adeoye","sex":"Female","age":"19-21","relationship":"Faculty/Staff","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":207,"name":"Chris Okoye 5","sex":"Male","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":208,"name":"Miriam Adeyinka 3","sex":"Female","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Strongly Agree","satisfaction":"Very Dissatisfied","likelihood_recommend":"Likely"},{"id":209,"name":"Akintola Ojo 3","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Very Likely"},{"id":210,"name":"Oluwafemi Adeyemi 4","sex":"Male","age":"22-25","relationship":"Student","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":211,"name":"Daniel Afolabi","sex":"Male","age":"26-30","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":212,"name":"Obinna Okeke 7","sex":"Male","age":"26-30","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Disagree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Likely"},{"id":213,"name":"Tobi Olawale","sex":"Male","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Strongly Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Very Unlikely"},{"id":214,"name":"Blessing Eze 5","sex":"Female","age":"16-18","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":215,"name":"Patience Ogunleye 7","sex":"Female","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Very Likely"},{"id":216,"name":"Frank Osei 2","sex":"Male","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Agree","content_quality":"Below Average","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Agree","allows_participation":"Disagree","satisfaction":"Satisfied","likelihood_recommend":"Unlikely"},{"id":217,"name":"Andrew Nwosu 3","sex":"Male","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Good","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Neutral","easy_to_access_content":"Strongly Disagree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":218,"name":"Gbenga Adeoye 9","sex":"Male","age":"19-21","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Strongly Disagree","content_quality":"Below Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Strongly Disagree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":219,"name":"Peter Okonkwo 8","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Laptop/Desktop","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Below Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":220,"name":"Peace Adesanya","sex":"Female","age":"19-21","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Frequency of uploads","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Likely"},{"id":221,"name":"Akintola Ojo 2","sex":"Male","age":"22-25","relationship":"Student","college":"MHS","aware_youtube_evangelism":"No","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Neutral","content_quality":"Below Average","engagement_factor":"Social media promotion","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Strongly Disagree","easy_to_access_content":"Strongly Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":222,"name":"Chucks Nwosu 8","sex":"Male","age":"22-25","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Agree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Strongly Agree","allows_participation":"Strongly Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":223,"name":"Beatrice Nnamdi 4","sex":"Female","age":"22-25","relationship":"Student","college":"Law","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Strongly Agree","easy_to_access_content":"Disagree","allows_participation":"Neutral","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":224,"name":"Tunji Adebayor 8","sex":"Male","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Laptop/Desktop","content_relevant":"Neutral","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Content relevance","youtube_delivers_messages":"Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Disagree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Likely"},{"id":225,"name":"Chukwuemeka Eze 2","sex":"Male","age":"19-21","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Disagree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Neutral"},{"id":226,"name":"Lola Akinwande","sex":"Female","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Once a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Neutral","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":227,"name":"Vivian Okonkwo 7","sex":"Female","age":"16-18","relationship":"Student","college":"Pharmacy","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Neutral","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Neutral","likelihood_recommend":"Unlikely"},{"id":228,"name":"Tola Adewumi 6","sex":"Female","age":"22-25","relationship":"Student","college":"Law","aware_youtube_evangelism":"No","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Neutral","content_quality":"Average","engagement_factor":"Content relevance","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Very Satisfied","likelihood_recommend":"Very Likely"},{"id":229,"name":"Babajide Adesina 2","sex":"Male","age":"31 and above","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Occasionally","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Satisfied","likelihood_recommend":"Neutral"},{"id":230,"name":"Fola Akintunde 5","sex":"Male","age":"16-18","relationship":"Student","college":"MHS","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Agree","content_quality":"Excellent","engagement_factor":"Visual/audio quality","youtube_delivers_messages":"Strongly Agree","creators_engage_viewers":"Neutral","easy_to_access_content":"Neutral","allows_participation":"Strongly Agree","satisfaction":"Satisfied","likelihood_recommend":"Likely"},{"id":231,"name":"Cynthia Bello 5","sex":"Female","age":"22-25","relationship":"Parent/Guardian","college":"Engineering","aware_youtube_evangelism":"Yes","watch_frequency":"Several times a week","primary_device":"Smartphone","content_relevant":"Strongly Agree","variety_meets_expectations":"Strongly Agree","content_quality":"Average","engagement_factor":"Other","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Agree","easy_to_access_content":"Agree","allows_participation":"Strongly Disagree","satisfaction":"Satisfied","likelihood_recommend":"Very Likely"},{"id":232,"name":"Hope Akinola 6","sex":"Female","age":"19-21","relationship":"Student","college":"Sciences","aware_youtube_evangelism":"Yes","watch_frequency":"Rarely/Never","primary_device":"Smartphone","content_relevant":"Agree","variety_meets_expectations":"Disagree","content_quality":"Good","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Neutral","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Strongly Agree","satisfaction":"Neutral","likelihood_recommend":"Unlikely"},{"id":233,"name":"Tobi Olawale 5","sex":"Male","age":"22-25","relationship":"Student","college":"SMS","aware_youtube_evangelism":"Yes","watch_frequency":"Daily","primary_device":"Smartphone","content_relevant":"Strongly Disagree","variety_meets_expectations":"Neutral","content_quality":"Excellent","engagement_factor":"Recommendations from friends/peers","youtube_delivers_messages":"Strongly Disagree","creators_engage_viewers":"Disagree","easy_to_access_content":"Agree","allows_participation":"Agree","satisfaction":"Dissatisfied","likelihood_recommend":"Unlikely"}];
+
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'rawdata') renderTable();
+}
+
+// ── TABLE ──
+let filtered = [...DATA];
+let page = 1;
+const PER_PAGE = 25;
+
+function likertBadge(v) {
+  const map = {
+    'Strongly Agree': 'badge-sa',
+    'Agree': 'badge-a',
+    'Neutral': 'badge-n',
+    'Disagree': 'badge-d',
+    'Strongly Disagree': 'badge-sd'
+  };
+  const cls = map[v] || 'badge-n';
+  return `<span class="badge ${cls}">${v}</span>`;
+}
+
+function renderTable() {
+  const tbody = document.getElementById('tableBody');
+  const start = (page - 1) * PER_PAGE;
+  const slice = filtered.slice(start, start + PER_PAGE);
+  tbody.innerHTML = slice.map(r => `
+    <tr>
+      <td class="id-col">${r.id}</td>
+      <td>${r.name}</td>
+      <td><span class="badge ${r.sex === 'Male' ? 'badge-m' : 'badge-f'}">${r.sex}</span></td>
+      <td>${r.age}</td>
+      <td>${r.college}</td>
+      <td><span class="badge ${r.aware_youtube_evangelism === 'Yes' ? 'badge-yes' : 'badge-no'}">${r.aware_youtube_evangelism}</span></td>
+      <td>${r.watch_frequency}</td>
+      <td>${r.primary_device}</td>
+      <td>${likertBadge(r.content_relevant)}</td>
+      <td>${likertBadge(r.variety_meets_expectations)}</td>
+      <td>${r.content_quality}</td>
+      <td>${r.engagement_factor}</td>
+      <td>${likertBadge(r.youtube_delivers_messages)}</td>
+      <td>${likertBadge(r.creators_engage_viewers)}</td>
+      <td>${likertBadge(r.easy_to_access_content)}</td>
+      <td>${likertBadge(r.allows_participation)}</td>
+      <td>${r.satisfaction}</td>
+      <td>${r.likelihood_recommend}</td>
+    </tr>
+  `).join('');
+  renderPagination();
+  document.getElementById('countBadge').textContent = filtered.length + ' of ' + DATA.length;
+}
+
+function renderPagination() {
+  const total = Math.ceil(filtered.length / PER_PAGE);
+  const pag = document.getElementById('pagination');
+  let html = '';
+  html += `<button class="page-btn" onclick="goPage(${page-1})" ${page===1?'disabled':''}>← Prev</button>`;
+  const start = Math.max(1, page - 2);
+  const end = Math.min(total, page + 2);
+  for (let i = start; i <= end; i++) {
+    html += `<button class="page-btn ${i===page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${page+1})" ${page===total?'disabled':''}>Next →</button>`;
+  html += `<span class="page-info">Page ${page} of ${total}</span>`;
+  pag.innerHTML = html;
+}
+
+function goPage(p) {
+  const total = Math.ceil(filtered.length / PER_PAGE);
+  if (p < 1 || p > total) return;
+  page = p;
+  renderTable();
+  document.querySelector('.table-wrap').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const sex = document.getElementById('filterSex').value;
+  const college = document.getElementById('filterCollege').value;
+  const aware = document.getElementById('filterAware').value;
+  filtered = DATA.filter(r => {
+    const text = [r.name, r.college, r.sex, r.age, r.watch_frequency, r.primary_device].join(' ').toLowerCase();
+    return (!q || text.includes(q))
+      && (!sex || r.sex === sex)
+      && (!college || r.college === college)
+      && (!aware || r.aware_youtube_evangelism === aware);
+  });
+  page = 1;
+  renderTable();
+}
+
+// init table when first opened
+document.addEventListener('DOMContentLoaded', () => {});
+</script>
+
+</body>
+</html>
